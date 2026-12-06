@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b21soci78quji"]
+
+[ext_resource type="PackedScene" uid="uid://cn5sigddammhr" path="res://lantern/exports/lantern.glb" id="1_q5ajm"]
+
+[node name="lantern" unique_id=487582512 instance=ExtResource("1_q5ajm")]
+
+[node name="Base_001" parent="." index="0" unique_id=1683076007]
+layers = 2
+
+[node name="Top_001" parent="." index="1" unique_id=1645789809]
+layers = 2
+
+[node name="SideBars_001" parent="." index="2" unique_id=395166444]
+layers = 2
+
+[node name="Handle_001" parent="." index="3" unique_id=387106978]
+layers = 2
+
+[node name="HandleRings_001" parent="." index="4" unique_id=1104803874]
+layers = 2
+
+[node name="Chime_001" parent="." index="5" unique_id=1441651459]
+layers = 2
+
+[node name="Wick_001" parent="." index="6" unique_id=1855056153]
+layers = 2
+
+[node name="FuelBarrelTube_001" parent="." index="7" unique_id=333377425]
+layers = 2
+
+[node name="FuelBarrelLid_001" parent="FuelBarrelTube_001" index="0" unique_id=1789878931]
+layers = 2
+
+[node name="LeverHull_001" parent="." index="8" unique_id=875973699]
+layers = 2
+
+[node name="CandleFlame_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="0" unique_id=1170941904]
+layers = 2
+
+[node name="Lever_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="1" unique_id=719932096]
+layers = 2
+
+[node name="LightBase_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="2" unique_id=888668283]
+layers = 2
+
+[node name="LightCap_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="3" unique_id=961316060]
+layers = 2
+
+[node name="LightCrystal_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="4" unique_id=1461535468]
+layers = 2
+
+[node name="LightWrap_001" parent="LeverGroup_001" parent_id_path=PackedInt32Array(443562225) index="5" unique_id=748800235]
+layers = 2

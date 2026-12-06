@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://d4lyyj12e11i1" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
-[ext_resource type="PackedScene" uid="uid://c6wnscw70k4bs" path="res://flashlight/flashlight.glb" id="2_wr06p"]
+[ext_resource type="PackedScene" uid="uid://b21soci78quji" path="res://Scenes/lantern.tscn" id="2_wr06p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -16,6 +16,7 @@ height = 1.8
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=1170527639]
 script = ExtResource("1_ucva2")
+can_jump = false
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2052968488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -31,13 +32,16 @@ shape = SubResource("CapsuleShape3D_iof21")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=976402029]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03405106, 0)
 
-[node name="flashlight" parent="Head/Camera3D" unique_id=2073399121 instance=ExtResource("2_wr06p")]
-transform = Transform3D(-1.3113416e-09, 0, 0.03, 0, 0.03, 0, -0.03, 0, -1.3113416e-09, 0.4720255, -0.32699442, -0.47123784)
+[node name="lantern2" parent="Head/Camera3D" unique_id=487582512 instance=ExtResource("2_wr06p")]
+transform = Transform3D(-0.1, 0, 8.742278e-09, 0, 0.1, 0, -8.742278e-09, 0, -0.1, 0.47711748, -0.5291034, -0.4613502)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Head/Camera3D/flashlight" unique_id=700114309]
-transform = Transform3D(-1.4570473e-06, 0, -33.333336, 0, 33.333336, 0, 33.333336, 0, -1.4570473e-06, 11.162593, -0.041706085, 0.111063)
+[node name="SpotLight3D" type="OmniLight3D" parent="Head/Camera3D/lantern2" unique_id=1029498364]
+transform = Transform3D(10, 0, -6.3573003e-07, 0, 10, 0, 6.3573003e-07, 0, 10, -0.01760149, 1.6470385, -0.1741767)
 light_color = Color(1, 0.8509804, 0, 1)
 shadow_enabled = true
 shadow_reverse_cull_face = true
-spot_range = 15.0
+shadow_caster_mask = 4294967293
+omni_range = 15.0
