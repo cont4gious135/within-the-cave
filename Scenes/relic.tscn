@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cn220nffvpdys"]
 
+[ext_resource type="Script" uid="uid://bbouoo8yvcf5d" path="res://Scripts/relic.gd" id="1_0o1bs"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7numd"]
 albedo_color = Color(0.9383443, 0.7384295, 0, 1)
 metallic = 1.0
@@ -14,12 +16,16 @@ outer_radius = 0.471
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
-[node name="Relic" type="StaticBody3D" unique_id=924518703]
+[node name="Relic" type="Area3D" unique_id=113514968]
+script = ExtResource("1_0o1bs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1609954753]
+unique_name_in_owner = true
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0, 0, 0)
 mesh = SubResource("TorusMesh_3gngh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1605547478]
 transform = Transform3D(0.9499999, 0, 0, 0, 0.9499999, 0, 0, 0, 0.9499999, 0, 0, 0)
 shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
