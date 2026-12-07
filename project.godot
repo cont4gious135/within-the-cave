@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
+Global="*uid://dwr4iffqysveq"
+PlayerManager="*uid://buu87i06wccer"
 
 [display]
 
@@ -28,6 +30,10 @@ window/stretch/mode="canvas_items"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/asset_placer/plugin.cfg", "res://addons/blendkit/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/sky_3d/plugin.cfg")
+
+[global_group]
+
+Player=""
 
 [input]
 

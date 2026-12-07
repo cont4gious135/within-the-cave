@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://cft7vidw1di0d"]
 
 [ext_resource type="Texture2D" uid="uid://c5j762jj4k8ab" path="res://Skeleton/Variant2/base.png" id="1_hsfu5"]
+[ext_resource type="Script" uid="uid://b7lxp7rtkdcic" path="res://States/state_machine.gd" id="2_8y38c"]
+[ext_resource type="Script" uid="uid://c33bp4cersdrv" path="res://States/EntityChase.gd" id="3_untvt"]
+[ext_resource type="Script" uid="uid://6wixvtr3lslx" path="res://States/EntityIdle.gd" id="4_78o27"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1op1p"]
 resource_name = "Material"
@@ -44,17 +47,38 @@ shadow_mesh = SubResource("ArrayMesh_hsfu5")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7g7l"]
 albedo_texture = ExtResource("1_hsfu5")
+metallic = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(0, 1, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 5.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_egtqx"]
-radius = 0.016675973
+radius = 0.008300781
 height = 0.045363635
 
 [node name="Entity" type="CharacterBody3D" unique_id=1399992410]
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=467946497]
-transform = Transform3D(25, 0, 0, 0, -1.0927847e-06, 25, 0, -25, -1.0927847e-06, 0, 0.6, 0)
+transform = Transform3D(-25, -2.1855694e-06, -9.553427e-14, 0, -1.0927847e-06, 25, -2.1855694e-06, 25, 1.0927847e-06, 0, 0.6, 0)
 mesh = SubResource("ArrayMesh_t26mk")
 surface_material_override/0 = SubResource("StandardMaterial3D_l7g7l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube" unique_id=1167720903]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, -1.0408341e-17, 0, 1.0408341e-17, 0.001, 0.0014306575, -0.003372693, 0.014843721)
+visible = false
+mesh = SubResource("SphereMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cube" unique_id=1649655135]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, -1.0408341e-17, 0, 1.0408341e-17, 0.001, -0.0012774634, -0.003372693, 0.014843721)
+visible = false
+mesh = SubResource("SphereMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=395234068]
 transform = Transform3D(25, 0, 0, 0, -25, -2.1855694e-06, 0, 2.1855694e-06, -25, 0, 0.5633451, -0.003158218)
@@ -63,3 +87,29 @@ shape = SubResource("CapsuleShape3D_egtqx")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2023815351]
 unique_name_in_owner = true
 debug_enabled = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=1144685614 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_8y38c")
+initial_state = NodePath("EntityIdle")
+
+[node name="EntityChase" type="Node" parent="StateMachine" unique_id=1051447261 node_paths=PackedStringArray("enemy")]
+script = ExtResource("3_untvt")
+enemy = NodePath("../..")
+move_speed = 400.0
+proximity_distance = 15.0
+transition_distance = 10.0
+
+[node name="EntityIdle" type="Node" parent="StateMachine" unique_id=1931986626 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_78o27")
+enemy = NodePath("../..")
+move_speed = 200.0
+trigger_length = 10.0
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1192335112]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=572231378]
+unique_name_in_owner = true
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1717625886]
+unique_name_in_owner = true
+transform = Transform3D(-1.426, 4.371139e-07, 5.449275e-15, 0, -2.1855695e-07, 1.426, 1.2466488e-07, 5, 6.233244e-08, 0, 0.98287123, 0)
