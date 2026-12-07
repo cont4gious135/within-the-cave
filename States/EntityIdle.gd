@@ -24,6 +24,7 @@ func randomize_wander():
 		navi_agent.target_position = NavigationServer3D.map_get_random_point(navi_agent.get_navigation_map(), 1, false)
 		
 		
+		
 func Enter():
 	#anim_sprite.play()
 	player = get_tree().get_first_node_in_group("Player")
@@ -49,7 +50,14 @@ func Physics_Update(_delta: float):
 	# Movement initiation
 	if enemy:
 		enemy.velocity = -nav_point_direction * move_speed * _delta
+		#var next_pos: Vector3 = navi_agent.get_next_path_position()
+		#var flat_target := Vector3(next_pos.x, enemy.global_position.y, next_pos.z)
+		#
+		#if not enemy.global_position.is_equal_approx(flat_target):
+			#enemy.look_at(flat_target, Vector3.UP)
+		
 		enemy.look_at(nav_point_direction, Vector3.UP)
+		print(enemy.rotation.y)
 		#enemy.velocity = enemy.velocity.lerp(nav_point_direction * move_speed * _delta, SMOOTHING_FACTOR)
 	
 	
