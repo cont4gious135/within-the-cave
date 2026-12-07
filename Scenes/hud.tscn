@@ -2,16 +2,28 @@
 
 [node name="HUD" type="CanvasLayer" unique_id=2500573]
 
-[node name="Label" type="Label" parent="." unique_id=1612707251]
+[node name="Score" type="Label" parent="." unique_id=1612707251]
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Label2" type="Label" parent="." unique_id=524659263]
+[node name="MainText" type="Label" parent="." unique_id=524659263]
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Label3" type="Label" parent="." unique_id=832485854]
+[node name="SubText" type="Label" parent="." unique_id=832485854]
 offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2057019494]
+
+[node name="Button" type="Button" parent="." unique_id=1710486082]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Button2" type="Button" parent="." unique_id=757025041]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Button3" type="Button" parent="." unique_id=569761779]
+offset_right = 8.0
+offset_bottom = 8.0
