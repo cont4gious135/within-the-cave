@@ -64,7 +64,7 @@ height = 0.045363635
 [node name="Entity" type="CharacterBody3D" unique_id=1399992410]
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=467946497]
-transform = Transform3D(-25, -2.1855694e-06, -9.553427e-14, 0, -1.0927847e-06, 25, -2.1855694e-06, 25, 1.0927847e-06, 0, 0.6, 0)
+transform = Transform3D(25, 0, 0, 0, -1.0927847e-06, 25, 0, -25, -1.0927847e-06, 0, 0.6, 0)
 mesh = SubResource("ArrayMesh_t26mk")
 surface_material_override/0 = SubResource("StandardMaterial3D_l7g7l")
 
@@ -112,4 +112,4 @@ unique_name_in_owner = true
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1717625886]
 unique_name_in_owner = true
-transform = Transform3D(-1.426, 4.371139e-07, 5.449275e-15, 0, -2.1855695e-07, 1.426, 1.2466488e-07, 5, 6.233244e-08, 0, 0.98287123, 0)
+transform = Transform3D(1.426, 0, 0, 0, -2.1855695e-07, 1.426, 0, -5, -6.233244e-08, 0, 0.98287123, 0)
