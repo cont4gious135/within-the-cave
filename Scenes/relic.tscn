@@ -1,3 +1,25 @@
 [gd_scene format=3 uid="uid://cn220nffvpdys"]
 
-[node name="Relic" type="Node3D" unique_id=1794966523]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7numd"]
+albedo_color = Color(0.9383443, 0.7384295, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+metallic_texture_channel = 2
+roughness = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_3gngh"]
+material = SubResource("StandardMaterial3D_7numd")
+inner_radius = 0.609
+outer_radius = 0.471
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="Relic" type="StaticBody3D" unique_id=924518703]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1609954753]
+transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0, 0, 0)
+mesh = SubResource("TorusMesh_3gngh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1605547478]
+transform = Transform3D(0.9499999, 0, 0, 0, 0.9499999, 0, 0, 0, 0.9499999, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")

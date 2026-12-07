@@ -49,9 +49,15 @@ var look_rotation : Vector2
 var move_speed : float = 0.0
 var freeflying : bool = false
 
+const BOB_FREQ = 2
+const BOB_AMP = 0.15
+var t_bob = 0.0
+
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
+@onready var camera: Camera3D = %Camera3D
+@onready var lantern: MeshInstance3D = %Lantern
 
 func _ready() -> void:
 	check_input_mappings()
@@ -76,6 +82,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			enable_freefly()
 		else:
 			disable_freefly()
+			
+func headbob(time) -> Vector3:
+	var pos = Vector3.ZERO
+	pos.y = sin(time * BOB_FREQ) * BOB_AMP
+	pos.x = cos(time * BOB_FREQ / 8) * BOB_AMP
+	return pos
+	
+func lanternbob(time) -> Vector3:
+	var pos = lantern.position
+	pos.y = sin(time * BOB_FREQ / 12) * BOB_AMP / 3
+	return pos
+
+func _process(delta: float) -> void:
+	t_bob += delta * velocity.length() * float(is_on_floor())
+	camera.position = headbob(t_bob)
+	lantern.position = lanternbob(t_bob)
 
 func _physics_process(delta: float) -> void:
 	# If freeflying, handle freefly and nothing else

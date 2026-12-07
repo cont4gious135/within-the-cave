@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://c7eisdr53uw1t"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2500573]
+
+[node name="Label" type="Label" parent="." unique_id=1612707251]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label2" type="Label" parent="." unique_id=524659263]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label3" type="Label" parent="." unique_id=832485854]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2057019494]
