@@ -8,13 +8,13 @@ class_name EntityIdle
 
 var player: CharacterBody3D
 @onready var navi_agent: NavigationAgent3D = %NavigationAgent3D
-@onready var anim_sprite: AnimatedSprite3D = $"../../AnimatedSprite3D"
-@onready var footstep = $"../../Footsteps"
+#@onready var anim_sprite: AnimatedSprite3D = $"../../AnimatedSprite3D"
+#@onready var footstep = $"../../Footsteps"
 
 var move_direction : Vector3
 var wander_time : float
 var nav_point_direction
-var footstep_frames : Array = [0, 2, 3, 5]
+#var footstep_frames : Array = [0, 2, 3, 5]
 
 func randomize_wander():
 		# Move range x, y
@@ -23,7 +23,7 @@ func randomize_wander():
 		wander_time = randf_range(1, 10)
 		
 func Enter():
-	anim_sprite.play()
+	#anim_sprite.play()
 	player = get_tree().get_first_node_in_group("Player")
 	randomize_wander()
 	# Have to have buffering timer between wandering.
