@@ -91,7 +91,7 @@ func headbob(time) -> Vector3:
 	
 func lanternbob(time) -> Vector3:
 	var pos = lantern.position
-	pos.y = sin(time * BOB_FREQ / 12) * BOB_AMP / 3
+	pos.y = sin(time * BOB_FREQ / 2) * BOB_AMP / 5
 	return pos
 
 func _process(delta: float) -> void:
